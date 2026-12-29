@@ -18,7 +18,7 @@ This skill guides AI assistants on how to query the **PoloPan Products MCP Serve
 | `region.set_current` | Set active shopping region using natural country name, city (e.g. Dubai, London), currency, or ISO-2 code. Persisted to `~/.polopan/region.json`. | `country` (e.g. "United States", "UK", "Dubai", "IN"), `mode` (`global`/`local`) |
 | `region.list_supported` | Search 240+ supported countries with currency codes, flags, symbols, and price groups | `query` (optional), `limit` |
 | `address.get_current` | Check if active default delivery address exists for destination country from `~/.polopan/region.json` | `country` (optional) |
-| `address.save` | Save or update delivery address matching Flutter app schema (`firstName`, `address1`, `city`, `zip`, `phone`, `email`, etc.) | `firstName`, `lastName`, `address1`, `address2`, `city`, `province`, `zip`, `country`, `phone`, `email`, `type` |
+| `address.save` | Save or update delivery address matching standard checkout schema (`firstName`, `address1`, `city`, `zip`, `phone`, `email`, etc.) | `firstName`, `lastName`, `address1`, `address2`, `city`, `province`, `zip`, `country`, `phone`, `email`, `type` |
 | `address.list_saved` | List all saved delivery addresses, optionally filtered by country | `country` (optional) |
 | `address.delete` | Delete a saved delivery address by ID | `address_id` |
 | `products.search.text` | Search products via natural language & filters with tabular `product_details` and policy SLAs | `query`, `gender`, `price_min`, `price_max`, `size`, `vendor`, `country`, `mode`, `page`, `page_size` |
@@ -67,7 +67,7 @@ PoloPan delivers to **240+ countries and territories**. To deliver a seamless lo
 
 ## 🏠 Saved Delivery Addresses (Mapped to Active Region)
 
-Just like the PoloPan Flutter app (`newapp`), customer delivery addresses are stored and mapped to countries directly in `~/.polopan/region.json`:
+Customer delivery addresses are stored and mapped to countries directly in `~/.polopan/region.json`:
 * **Fields**: `firstName`, `lastName`, `address1` (street/flat/building), `address2` (landmark/area), `city`, `province`/`state`, `zip` (postal code), `country` (e.g. `AE`, `US`, `GB`, `IN`), `phone`, `email`, `type` (`Home`/`Work`/`Other`).
 * **Persistence**: Saved offline in `~/.polopan/region.json`, private to the user's machine, and remembered permanently across sessions.
 * **Prefilled Checkout**: When generating the final 1-click checkout link, Shopify checkout query parameters (`checkout[shipping_address][...]`) are automatically generated so the user's name, address, email, and phone are pre-filled upon click.

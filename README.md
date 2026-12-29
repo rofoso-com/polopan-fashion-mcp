@@ -104,7 +104,7 @@ npx -y @smithery/cli install polopan-products-mcp --client cursor
 | `region.set_current` | Set active region from natural names ("Dubai", "London", "USA", "France"), currency, or ISO-2. Saved to `~/.polopan/region.json`. | `country`, `mode` (`global`/`local`) |
 | `region.list_supported` | Search 240+ supported destination countries & price groups | `query`, `limit` |
 | `address.get_current` | Inspect default delivery address saved for active destination country in `~/.polopan/region.json` | `country` (optional) |
-| `address.save` | Save or update customer shipping address matching Flutter app schema (`firstName`, `address1`, `city`, `zip`, etc.) | `firstName`, `address1`, `city`, `zip`, `country`, `phone`, `email` |
+| `address.save` | Save or update customer shipping address matching standard checkout schema (`firstName`, `address1`, `city`, `zip`, etc.) | `firstName`, `address1`, `city`, `zip`, `country`, `phone`, `email` |
 | `address.list_saved` | List all saved delivery addresses, optionally filtered by country | `country` (optional) |
 | `address.delete` | Delete a saved delivery address by ID | `address_id` |
 | `products.search.text` | Search products via natural language with size, price, and gender filters | `query`, `gender`, `price_min`, `size`, `country`, `mode` |
@@ -132,7 +132,7 @@ PoloPan delivers to **240+ countries and territories**. To deliver a smooth, nat
 
 ## 🏠 Saved Delivery Addresses & 1-Click Prefilled Checkout
 
-Just like the PoloPan mobile app (`newapp`), user delivery addresses are saved and mapped to destination countries in `~/.polopan/region.json`:
+User delivery addresses are saved and mapped to destination countries in `~/.polopan/region.json`:
 * **Schema**: `firstName`, `lastName`, `address1`, `address2`, `city`, `province`, `zip`, `country`, `phone`, `email`, `type`.
 * **Prefilled Buy Now**: When generating checkout links, Shopify parameters (`checkout[shipping_address][first_name]`, `checkout[shipping_address][address1]`, `checkout[email]`, `checkout[phone]`, `discount`) are prefilled so the buyer can complete their purchase in 1 tap without typing their address again.
 * **Anti-Shortcircuit Protocol**: AI assistants are instructed to check `address.get_current` before providing checkout links. If no address exists, the assistant prompts the buyer for their delivery details first, saves it with `address.save`, and then emits the prefilled 1-click purchase link.
